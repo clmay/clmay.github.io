@@ -1,4 +1,4 @@
-import{d as _,u as d,a as p,c as m,b as h,r as u,o,e as n,f as t,t as a,g as l,F as f,h as g,n as v,i as y,j as x,k as b,l as N,m as k,_ as P}from"./index-d70b34a5.js";import{N as w}from"./NoteDisplay-b22b96af.js";const V={class:"m-4"},L={class:"mb-10"},S={class:"text-4xl font-bold mt-2"},T={class:"opacity-50"},j={class:"text-lg"},B={class:"font-bold flex gap-2"},D={class:"opacity-50"},H=t("div",{class:"flex-auto"},null,-1),z={key:0,class:"border-gray-400/50 mb-8"},C=_({__name:"PresenterPrint",setup(F){d(`
+import{d as _,u as d,a as p,c as m,b as h,r as u,o,e as n,f as t,t as a,g as l,F as f,h as g,n as v,i as y,j as x,k as b,l as N,m as k,_ as P}from"./index-6a2db205.js";import{N as w}from"./NoteDisplay-bc352253.js";const V={class:"m-4"},L={class:"mb-10"},S={class:"text-4xl font-bold mt-2"},T={class:"opacity-50"},j={class:"text-lg"},B={class:"font-bold flex gap-2"},D={class:"opacity-50"},H=t("div",{class:"flex-auto"},null,-1),z={key:0,class:"border-gray-400/50 mb-8"},C=_({__name:"PresenterPrint",setup(F){d(`
 @page {
   size: A4;
   margin-top: 1.5cm;
