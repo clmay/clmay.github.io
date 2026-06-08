@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>velo.party — design explorations</title>
+<link rel="stylesheet" href="velo/styles/velo.css" />
+<style>
+  html,body{ margin:0; height:100%; }
+  .frame{ width:100%; height:100%; border:0; display:block; background:var(--paper); }
+  .cap{ font-family:var(--font-mono); font-size:12px; color:var(--ink-3); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="velo/design-canvas.jsx"></script>
+<script type="text/babel">
+  const { useEffect } = React;
+  function Frame({ src }){ return <iframe className="frame" src={src} loading="lazy" />; }
+
+  function App(){
+    return (
+      <DesignCanvas title="velo.party — explorations">
+        <DCSection id="rides" title="Rides index — layout directions" subtitle="Converged: agenda + calendar now live together on one page behind a view toggle, with a full filter bar. See the built page below.">
+          <DCArtboard id="agenda" label="A · Agenda  ★ recommended" width={1120} height={885}>
+            <Frame src="velo/variants/rides-agenda.html" />
+          </DCArtboard>
+          <DCArtboard id="calendar" label="B · Month calendar" width={1120} height={812}>
+            <Frame src="velo/variants/rides-calendar.html" />
+          </DCArtboard>
+          <DCArtboard id="gallery" label="C · Poster gallery" width={1120} height={752}>
+            <Frame src="velo/variants/rides-gallery.html" />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="metrics" title="Ride metrics — playful stat treatments" subtitle="How spiciness, rowdiness, distance & climb get expressed on a ride. Same ride (Salmonberry Singletrack) across all three.">
+          <DCArtboard id="meters" label="A · Segmented meters  ★ recommended" width={470} height={412}>
+            <Frame src="velo/variants/metrics-meters.html" />
+          </DCArtboard>
+          <DCArtboard id="glyphs" label="B · Emoji glyph ratings" width={470} height={476}>
+            <Frame src="velo/variants/metrics-glyphs.html" />
+          </DCArtboard>
+          <DCArtboard id="badges" label="C · Trail-marker badges" width={470} height={536}>
+            <Frame src="velo/variants/metrics-badges.html" />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="pages" title="Built pages — the converged prototype" subtitle="The live, clickable pages using the recommended directions. Open any in focus mode, or use the prototype links.">
+          <DCArtboard id="rides" label="Rides — view toggle + full filter bar" width={1320} height={1160}>
+            <Frame src="rides.html" />
+          </DCArtboard>
+          <DCArtboard id="home" label="Home — manifesto + soonest rides" width={1320} height={950}>
+            <Frame src="index.html" />
+          </DCArtboard>
+          <DCArtboard id="ride" label="Ride detail" width={1320} height={950}>
+            <Frame src="ride.html?id=6" />
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign in — velo.party</title>
+<link rel="stylesheet" href="velo/styles/velo.css?v=75" />
+<style>
+  .auth-wrap{ min-height:calc(100vh - 90px); display:grid; place-items:center; padding:var(--space-12) var(--gutter); }
+  .auth-card{ width:100%; max-width:440px; background:var(--surface-card); border:var(--bw-chunky) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); overflow:hidden; }
+  .auth-card__head{ background:var(--ink); color:var(--lichen-50); padding:22px 26px; }
+  .auth-card__head .brand__word{ font-size:22px; color:var(--lichen-50); }
+  .auth-card__head .brand__word b{ color:var(--coral-500); }
+  .auth-card__head p{ font-family:var(--font-mono); font-size:12px; letter-spacing:.04em; color:var(--fern-200); margin:8px 0 0; }
+  .auth-tabs{ display:flex; border-bottom:var(--bw-thick) solid var(--ink); }
+  .auth-tab{ flex:1; font-family:var(--font-mono); font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); background:var(--surface-2); border:0; padding:15px; cursor:pointer; }
+  .auth-tab[aria-selected="true"]{ background:var(--surface-card); color:var(--ink); }
+  .auth-tab + .auth-tab{ border-left:var(--bw) solid var(--ink); }
+  .auth-body{ padding:26px; }
+  .auth-field{ margin-bottom:16px; }
+  .auth-field label{ display:block; font-family:var(--font-mono); font-weight:700; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-2); margin-bottom:7px; }
+  .auth-field input{ width:100%; background:var(--surface-2); border:var(--bw) solid var(--ink); border-radius:var(--radius-md); padding:12px 14px; font-family:var(--font-sans); font-size:16px; color:var(--ink); box-shadow:inset 2px 2px 0 rgba(20,32,25,.06); }
+  .auth-field input:focus{ outline:none; border-color:var(--moss-600); box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--focus-ring); }
+  .auth-note{ font-family:var(--font-mono); font-size:11px; color:var(--ink-4); text-align:center; margin:16px 0 0; line-height:1.5; }
+  .hidden{ display:none; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#0C3320">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#0C3320"/><circle cx="600" cy="400" r="150" fill="none" stroke="#E9F4D6" stroke-width="34"/><path d="M520 400l60 60 120-130" fill="none" stroke="#F2542D" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</template>
+
+<div id="nav"></div>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-card__head">
+      <span class="brand__word">velo<b>.party</b></span>
+      <p id="headline">Welcome back — let's get rolling.</p>
+    </div>
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab" data-mode="in" aria-selected="true" role="tab">Sign in</button>
+      <button class="auth-tab" data-mode="up" aria-selected="false" role="tab">Create account</button>
+    </div>
+    <div class="auth-body">
+      <form onsubmit="return false">
+        <div class="auth-field" id="nameField" style="display:none">
+          <label>Your name</label>
+          <input type="text" />
+        </div>
+        <div class="auth-field">
+          <label>Email</label>
+          <input type="email" placeholder="you@email.com" />
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" />
+        </div>
+        <a class="btn btn--accent btn--lg btn--block" href="profile.html" id="submitBtn">Sign in</a>
+        <p class="auth-note">No pressure, no spam. All paces welcome.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="footer"></div>
+
+<script src="velo/scripts/data.js?v=75"></script>
+<script src="velo/scripts/data2.js?v=75"></script>
+<script src="velo/scripts/ui.js?v=75"></script>
+<script src="velo/scripts/glossary.js?v=75"></script>
+<script>
+  document.getElementById('nav').innerHTML = Velo.nav('');
+  document.getElementById('footer').innerHTML = Velo.footer();
+
+  let mode = 'in';
+  function paint(){
+    document.querySelectorAll('.auth-tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.mode===mode));
+    const up = mode==='up';
+    document.getElementById('nameField').style.display = up ? 'block' : 'none';
+    document.getElementById('headline').textContent = up ? 'Join the ride — it only takes a minute.' : 'Welcome back — let\u2019s get rolling.';
+    document.getElementById('submitBtn').textContent = up ? 'Create account' : 'Sign in';
+  }
+  document.querySelector('.auth-tabs').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    mode = b.dataset.mode; paint();
+  });
+  paint();
+</script>
+</body>
+</html>

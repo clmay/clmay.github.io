@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../styles/velo.css" />
+<style>
+  body{ background:var(--paper); padding:26px; }
+  .vlabel{ font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 14px; }
+  .panel{ background:var(--surface-card); border:var(--bw-thick) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); padding:24px; }
+  .panel h3{ font-family:var(--font-mono); font-weight:700; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); margin:0 0 20px; }
+  .bigstat{ display:flex; gap:24px; padding-bottom:20px; margin-bottom:22px; border-bottom:2px dashed var(--paper-3); }
+  .bigstat .ns{ font-family:var(--font-display); font-weight:800; font-size:42px; line-height:.85; }
+  .bigstat .ns small{ display:block; font-family:var(--font-mono); font-weight:400; font-size:12px; color:var(--ink-3); margin-top:5px; letter-spacing:.05em; }
+  .meter2{ margin-bottom:18px; }
+  .meter2__top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .meter2__lab{ font-family:var(--font-mono); font-weight:700; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); display:flex; align-items:center; gap:7px; }
+  .meter2__word{ font-family:var(--font-mono); font-size:11px; color:var(--ink-3); }
+  .meter2__track{ display:flex; gap:5px; }
+  .seg{ flex:1; height:18px; border:2px solid var(--ink); border-radius:3px; background:var(--surface-2); }
+  .seg.on-spice{ background:var(--coral-500); } .seg.on-rowdy{ background:var(--amber-500); }
+  .meter2__lab svg{ width:14px; height:14px; }
+  .meter2__lab--spice svg{ color:var(--coral-500); }
+  .meter2__lab--rowdy svg{ color:var(--amber-600); }
+  .meter2__lab em{ font-style:normal; font-weight:400; color:var(--ink-4); text-transform:none; letter-spacing:0; }
+</style>
+</head>
+<body>
+<p class="vlabel">Treatment A · Segmented meters</p>
+<div class="panel">
+  <h3>The vital stats</h3>
+  <div class="bigstat">
+    <div class="ns" id="dist"></div>
+    <div class="ns" id="climb"></div>
+  </div>
+  <div id="meters"></div>
+</div>
+<script src="../scripts/data.js"></script>
+<script src="../scripts/ui.js"></script>
+<script>
+  const r=VELO_RIDES.find(x=>x.id==='2');
+  document.getElementById('dist').innerHTML=`${r.distance}<small>KM TOTAL</small>`;
+  document.getElementById('climb').innerHTML=`${r.elevationGain}<small>M CLIMBED</small>`;
+  function m(mt,v){ let s=''; for(let i=1;i<=5;i++) s+=`<span class="seg ${i<=v?'on-'+mt.kind:''}"></span>`; return `<div class="meter2"><div class="meter2__top"><span class="meter2__lab meter2__lab--${mt.kind}">${Velo.icon(mt.icon)} <span>${mt.label} <em>· ${mt.sub}</em></span></span><span class="meter2__word">${mt.words[v]} · ${v}/5</span></div><div class="meter2__track">${s}</div></div>`; }
+  document.getElementById('meters').innerHTML = m(Velo.METRIC.spice,r.spiciness)+m(Velo.METRIC.rowdy,r.rowdiness);
+</script>
+</body>
+</html>

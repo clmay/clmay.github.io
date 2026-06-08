@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Logo explorations — velo.party</title>
+<link rel="stylesheet" href="velo/styles/velo.css?v=75" />
+<style>
+  .lg-body{ padding-block:var(--space-12) var(--space-16); }
+  .lg-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-6); }
+  @media (max-width:980px){ .lg-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px){ .lg-grid{ grid-template-columns:1fr; } }
+
+  .lg-card{ border:var(--bw-thick) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); overflow:hidden; background:var(--surface-card); }
+  .lg-card__num{ font-family:var(--font-mono); font-weight:700; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-4); padding:12px 16px 0; }
+  .lg-stage{ display:flex; align-items:center; justify-content:center; padding:34px 16px; min-height:96px; }
+  .lg-stage--dark{ background:var(--moss-900); border-top:var(--bw) solid var(--ink); padding:22px 16px; }
+
+  /* base lockup */
+  .lg{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; }
+  .lg__mark{ width:42px; height:42px; flex:none; display:grid; place-items:center; border:var(--bw-thick) solid var(--ink); border-radius:11px; background:var(--moss-500); color:#fff; box-shadow:var(--shadow-xs); }
+  .lg__mark svg{ width:27px; height:27px; }
+  .lg__word{ font-family:var(--font-display); font-weight:800; font-size:24px; letter-spacing:-.02em; color:var(--ink); line-height:1; }
+  .lg__word b{ color:var(--coral-500); }
+  .lg-stage--dark .lg__word{ color:var(--lichen-50); }
+
+  /* — variations — */
+  .v-circle .lg__mark{ border-radius:50%; }
+  .v-coral .lg__mark{ background:var(--coral-500); }
+  .v-ink .lg__mark{ background:var(--ink); color:var(--lichen-50); }
+  .v-amber .lg__mark{ background:var(--amber-500); color:var(--ink); }
+
+  .v-bare .lg__mark{ background:transparent; border:0; box-shadow:none; color:var(--moss-500); width:34px; height:34px; }
+  .v-bare .lg__mark svg{ width:34px; height:34px; stroke-width:2.2; }
+  .lg-stage--dark .v-bare .lg__mark{ color:var(--fern-300); }
+
+  .v-mono .lg__word{ font-family:var(--font-mono); font-weight:700; font-size:20px; letter-spacing:-.01em; }
+  .v-greenacc .lg__word b{ color:var(--moss-500); }
+  .lg-stage--dark .v-greenacc .lg__word b{ color:var(--fern-300); }
+  .v-dotonly .lg__word{ color:var(--ink); }
+  .v-dotonly .lg__word b{ color:var(--ink); }
+  .v-dotonly .lg__word .dot{ color:var(--coral-500); }
+  .lg-stage--dark .v-dotonly .lg__word, .lg-stage--dark .v-dotonly .lg__word b{ color:var(--lichen-50); }
+
+  .v-stack .lg{ flex-direction:column; gap:7px; text-align:center; }
+  .v-stack .lg__word{ font-size:21px; }
+
+  .v-big .lg__mark{ width:48px; height:48px; border-radius:13px; }
+  .v-big .lg__mark svg{ width:31px; height:31px; }
+  .v-big .lg__word{ font-size:27px; letter-spacing:-.03em; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#1F9E58">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#1F9E58"/><rect x="430" y="300" width="200" height="200" rx="40" fill="#FFFDF5"/><circle cx="700" cy="400" r="40" fill="#F2542D"/></svg>
+</template>
+
+<div id="nav"></div>
+
+<section class="pagehead">
+  <div class="wrap-lg">
+    <span class="eyebrow eyebrow--coral">Brand</span>
+    <h1 class="pagehead__title">Logo &amp; <em>wordmark</em> studies</h1>
+    <p class="pagehead__sub">Nine directions for the mark and the velo.party lockup — shown on birch &amp; on green.</p>
+  </div>
+</section>
+
+<section class="lg-body">
+  <div class="wrap-lg">
+    <div class="lg-grid" id="grid"></div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="velo/scripts/data.js?v=75"></script>
+<script src="velo/scripts/data2.js?v=75"></script>
+<script src="velo/scripts/ui.js?v=75"></script>
+<script src="velo/scripts/glossary.js?v=75"></script>
+<script>
+  document.getElementById('nav').innerHTML = Velo.nav('');
+  document.getElementById('footer').innerHTML = Velo.footer();
+
+  const BIKE = Velo.icon('bike');
+  const word = (cls) => cls==='v-dotonly'
+    ? `<span class="lg__word">velo<span class="dot">.</span>party</span>`
+    : `<span class="lg__word">velo<b>.party</b></span>`;
+
+  const V = [
+    ['v-base',     'Current'],
+    ['v-circle',   'Circle mark'],
+    ['v-coral',    'Coral mark'],
+    ['v-ink',      'Ink mark'],
+    ['v-amber',    'Amber mark'],
+    ['v-bare',     'No container'],
+    ['v-mono',     'Mono wordmark'],
+    ['v-greenacc', 'Green ".party"'],
+    ['v-dotonly',  'Dot accent only'],
+  ];
+
+  document.getElementById('grid').innerHTML = V.map(([cls,label],i)=>`
+    <div class="lg-card">
+      <div class="lg-card__num">${String(i+1).padStart(2,'0')} · ${label}</div>
+      <div class="lg-stage">
+        <span class="lg ${cls}"><span class="lg__mark">${BIKE}</span>${word(cls)}</span>
+      </div>
+      <div class="lg-stage lg-stage--dark">
+        <span class="lg ${cls}"><span class="lg__mark">${BIKE}</span>${word(cls)}</span>
+      </div>
+    </div>`).join('');
+</script>
+</body>
+</html>

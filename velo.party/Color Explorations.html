@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chrome colour explorations — velo.party</title>
+<link rel="stylesheet" href="velo/styles/velo.css?v=75" />
+<style>
+  /* ---- sample crew-card content (mirrors crews.html) ---- */
+  .crewcard{ display:flex; flex-direction:column; text-decoration:none; color:inherit; background:var(--surface-card); border:var(--bw-thick) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); overflow:hidden; }
+  .crewcard__bar{ height:12px; }
+  .crewcard__body{ padding:20px; display:flex; flex-direction:column; gap:12px; flex:1; }
+  .crewcard__name{ font-family:var(--font-display); font-weight:800; font-size:var(--text-2xl); letter-spacing:-.02em; margin:0; line-height:1.02; }
+  .crewcard__meta{ font-family:var(--font-mono); font-size:12px; color:var(--ink-3); display:flex; align-items:center; gap:7px; }
+  .crewcard__meta svg{ width:14px; height:14px; color:var(--coral-500); flex:none; }
+  .crewcard__desc{ font-size:14px; line-height:1.5; color:var(--ink-2); margin:0; }
+  .crewcard__people{ display:flex; align-items:center; gap:12px; padding:10px 0; border-block:2px solid var(--paper-3); }
+  .facestack{ display:flex; }
+  .facestack .avatar{ margin-left:-9px; border:2px solid var(--surface-card); }
+  .facestack .avatar:first-child{ margin-left:0; }
+  .crewcard__members{ font-family:var(--font-mono); font-size:12px; color:var(--ink-2); }
+  .crewcard__members b{ font-family:var(--font-display); font-weight:800; font-size:16px; color:var(--ink); }
+  .crewcard__chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .sample-body{ padding-block:var(--space-12) var(--space-16); }
+
+  /* ================= THEME SWITCHER ================= */
+  .themebar{ position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:300;
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:center; max-width:94vw;
+    background:var(--surface-card); border:var(--bw-thick) solid var(--ink); border-radius:var(--radius-pill);
+    box-shadow:var(--shadow-lg); padding:8px 10px; }
+  .themebar__lab{ font-family:var(--font-mono); font-weight:700; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-4); padding:0 6px; }
+  .themebtn{ font-family:var(--font-mono); font-weight:700; font-size:12px; letter-spacing:.03em; color:var(--ink); background:var(--surface-2); border:var(--bw) solid var(--ink); border-radius:var(--radius-pill); padding:8px 13px; cursor:pointer; white-space:nowrap; transition:background var(--dur-fast); }
+  .themebtn:hover{ background:var(--lichen-100); }
+  .themebtn[aria-pressed="true"]{ background:var(--ink); color:var(--lichen-50); }
+
+  /* ================= THEME OVERRIDES ================= */
+  /* — Header band: green — */
+  .t-greenhead .pagehead, .t-allgreen .pagehead, .t-inknav .pagehead.headergreen{ background:var(--moss-900); }
+  .t-greenhead .pagehead .eyebrow, .t-allgreen .pagehead .eyebrow{ color:var(--fern-300); }
+  .t-greenhead .pagehead__title, .t-allgreen .pagehead__title{ color:#fff; }
+  .t-greenhead .pagehead__title em, .t-allgreen .pagehead__title em{ color:var(--amber-500); }
+  .t-greenhead .pagehead__sub, .t-allgreen .pagehead__sub{ color:var(--fern-200); }
+
+  /* — Header band: darker birch — */
+  .t-birchdark .pagehead{ background:var(--paper-3); }
+  .t-birchdark .site-nav{ background:var(--paper-3); }
+
+  /* — Nav: dark (green / ink) — */
+  .t-allgreen .site-nav{ background:var(--moss-900); }
+  .t-inknav .site-nav{ background:var(--ink); }
+  .t-allgreen .brand__word, .t-inknav .brand__word{ color:#fff; }
+  .t-allgreen .brand__word b, .t-inknav .brand__word b{ color:var(--coral-500); }
+  .t-allgreen .nav-links a, .t-inknav .nav-links a{ color:var(--lichen-50); }
+  .t-allgreen .nav-links a:hover, .t-inknav .nav-links a:hover{ background:rgba(233,244,214,.14); border-color:transparent; color:#fff; }
+  .t-allgreen .nav-links a[aria-current], .t-inknav .nav-links a[aria-current]{ background:var(--lichen-50); color:var(--ink); border-color:var(--lichen-50); }
+
+  /* — Nav: brand green (mid) — */
+  .t-brandnav .site-nav{ background:var(--moss-500); }
+  .t-brandnav .brand__word{ color:#fff; }
+  .t-brandnav .brand__word b{ color:var(--ink); }
+  .t-brandnav .nav-links a{ color:#fff; }
+  .t-brandnav .nav-links a:hover{ background:rgba(255,255,255,.2); border-color:transparent; color:#fff; }
+  .t-brandnav .nav-links a[aria-current]{ background:var(--ink); color:var(--lichen-50); border-color:var(--ink); }
+</style>
+</head>
+<body class="t-birch">
+<template id="__bundler_thumbnail" data-bg-color="#1F9E58">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#1F9E58"/><g fill="#FFFDF5"><rect x="240" y="250" width="720" height="90" rx="20"/><rect x="240" y="380" width="720" height="170" rx="20"/></g></svg>
+</template>
+
+<div id="nav"></div>
+
+<section class="pagehead">
+  <div class="wrap-lg">
+    <span class="eyebrow eyebrow--moss">Crews</span>
+    <h1 class="pagehead__title">Find your <em>crew</em></h1>
+    <p class="pagehead__sub">A sample page to preview nav, header &amp; footer colour treatments.</p>
+  </div>
+</section>
+
+<section class="sample-body">
+  <div class="wrap-lg">
+    <div class="cardgrid cardgrid--3" id="grid"></div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<div class="themebar" id="themebar">
+  <span class="themebar__lab">Chrome</span>
+</div>
+
+<script src="velo/scripts/data.js?v=75"></script>
+<script src="velo/scripts/data2.js?v=75"></script>
+<script src="velo/scripts/ui.js?v=75"></script>
+<script src="velo/scripts/glossary.js?v=75"></script>
+<script>
+  document.getElementById('nav').innerHTML = Velo.nav('crews');
+  document.getElementById('footer').innerHTML = Velo.footer();
+
+  // sample crew cards
+  function crewCard(c){
+    const faces = VeloX.membersOf(c.id, 5).map(n=>VeloX.avatar(n,32)).join('');
+    return `<a class="crewcard" href="#">
+      <div class="crewcard__bar" style="background:${c.color}"></div>
+      <div class="crewcard__body">
+        <h3 class="crewcard__name">${c.name}</h3>
+        <div class="crewcard__meta">${Velo.icon('pin')} ${c.area} · ${c.cadence}</div>
+        <p class="crewcard__desc">${c.blurb}</p>
+        <div class="crewcard__people"><span class="facestack">${faces}</span><span class="crewcard__members"><b>${c.members}</b> members</span></div>
+        <div class="crewcard__chips">${c.tags.map(t=>`<span class="chip chip--tag">${t}</span>`).join('')}</div>
+      </div>
+    </a>`;
+  }
+  document.getElementById('grid').innerHTML = VELO_CREWS.slice(0,3).map(crewCard).join('');
+
+  // theme switcher
+  const THEMES = [
+    { id:'birch',     label:'Birch · current' },
+    { id:'greenhead', label:'Green headers' },
+    { id:'birchdark', label:'Darker birch' },
+    { id:'allgreen',  label:'All green' },
+    { id:'inknav',    label:'Ink nav' },
+    { id:'brandnav',  label:'Brand-green nav' },
+  ];
+  const KEY = 'velo:chromeTheme';
+  let theme = 'birch';
+  try{ const s = localStorage.getItem(KEY); if(s) theme = s; }catch(_){}
+  const bar = document.getElementById('themebar');
+  THEMES.forEach(t=>{
+    const b = document.createElement('button');
+    b.className = 'themebtn'; b.textContent = t.label; b.dataset.t = t.id;
+    bar.appendChild(b);
+  });
+  function apply(){
+    document.body.className = 't-'+theme;
+    bar.querySelectorAll('.themebtn').forEach(b=>b.setAttribute('aria-pressed', b.dataset.t===theme));
+  }
+  bar.addEventListener('click', e=>{
+    const b = e.target.closest('.themebtn'); if(!b) return;
+    theme = b.dataset.t; try{ localStorage.setItem(KEY, theme); }catch(_){}
+    apply();
+  });
+  apply();
+</script>
+</body>
+</html>

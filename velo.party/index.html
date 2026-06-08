@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>velo.party — social bike rides</title>
+<link rel="stylesheet" href="velo/styles/velo.css?v=75" />
+<style>
+  /* ---------- HERO ---------- */
+  .hero{ border-bottom:var(--bw-thick) solid var(--ink); }
+  .hero .wrap{ padding-inline:0; }
+  .hero-grid{ display:grid; grid-template-columns: auto minmax(560px, 620px); justify-content:space-evenly; gap:0; align-items:center; padding-block: var(--space-16) var(--space-16); }
+
+  .manifesto{ font-family:var(--font-display); font-weight:800; letter-spacing:-.035em; line-height:1.1;
+    font-size: clamp(40px, 5.4vw, 76px); color:var(--ink); margin:0; }
+  .manifesto .ln{ display:block; white-space:nowrap; }
+  .hl{ display:inline-block; background:var(--coral-500); color:#fff; padding:.08em .16em .2em; margin:.06em .32em .06em 0; box-shadow:4px 4px 0 0 var(--ink); border:3px solid var(--ink); border-radius:8px; line-height:.92; }
+  .hl--moss{ background:var(--moss-500); }
+  .hl--fox{ background:var(--foxglove-500); }
+  .hl--amber{ background:var(--amber-500); color:var(--ink); }
+  .hl--sky{ background:var(--sky-500); }
+  .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; margin:var(--space-10) 0 0; }
+
+  /* ---------- soonest-rides sidebar ---------- */
+  .soon__card{ background:var(--surface-card); border:var(--bw-chunky) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); overflow:hidden; }
+  .soon__head{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--ink); color:var(--lichen-50); padding:14px 18px; }
+  .soon__head h2{ font-family:var(--font-mono); font-weight:700; font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin:0; color:var(--lichen-50); }
+  .soon__viewall{ font-family:var(--font-mono); font-weight:700; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--lichen-50); text-decoration:none; border:2px solid var(--lichen-50); border-radius:var(--radius-pill); padding:6px 12px; transition:background var(--dur-fast),color var(--dur-fast); }
+  .soon__viewall:hover{ background:var(--lichen-50); color:var(--ink); }
+  .soon__pulse{ width:9px; height:9px; border-radius:50%; background:var(--coral-500); box-shadow:0 0 0 0 var(--coral-500); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(242,84,45,.6)} 70%{box-shadow:0 0 0 8px rgba(242,84,45,0)} 100%{box-shadow:0 0 0 0 rgba(242,84,45,0)} }
+  .soon__list{ display:grid; grid-template-columns:auto auto 1fr auto; }
+  .soonrow{ display:grid; grid-template-columns:subgrid; grid-column:1 / -1; gap:16px; align-items:center; padding:14px 16px; border-top:2px solid var(--paper-3); text-decoration:none; color:inherit; transition:background var(--dur); }
+  .soonrow:first-child{ border-top:0; }
+  .soonrow:hover{ background:var(--lichen-50); }
+  /* col 1 — date stamp */
+  .sdate{ width:42px; flex:none; display:flex; flex-direction:column; align-items:center; gap:1px; }
+  .sdate__dow{ font-family:var(--font-mono); font-weight:700; font-size:10px; letter-spacing:.12em; color:var(--coral-600); }
+  .sdate b{ display:block; font-family:var(--font-display); font-weight:800; font-size:24px; line-height:.9; color:var(--ink); }
+  .sdate__mon{ font-family:var(--font-mono); font-size:10px; letter-spacing:.1em; color:var(--ink-3); }
+  /* col 2 — time, big & legible */
+  .stime{ flex:none; display:flex; align-items:baseline; gap:2px; padding-left:16px; border-left:2px solid var(--paper-3); }
+  .stime b{ font-family:var(--font-display); font-weight:800; font-size:23px; line-height:1; color:var(--ink); letter-spacing:-.01em; }
+  .stime__ap{ font-family:var(--font-mono); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-3); }
+  /* col 3 — name + tags */
+  .sbody{ display:flex; flex-direction:column; gap:7px; min-width:0; }
+  .sname{ font-family:var(--font-display); font-weight:700; font-size:16px; line-height:1.12; color:var(--ink); }
+  .stags{ display:flex; flex-wrap:nowrap; gap:5px; overflow:hidden; align-items:center; }
+  .stags__more{ flex:none; }
+  /* col 4 — stacked stats */
+  .sstats{ flex:none; display:flex; flex-direction:column; gap:4px; align-self:center; }
+  .srow{ display:flex; align-items:baseline; justify-content:flex-end; gap:7px; }
+  .srow__k{ font-family:var(--font-mono); font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-4); }
+  .srow__v{ font-family:var(--font-mono); font-weight:700; font-size:13px; color:var(--ink); white-space:nowrap; }
+  .srow__v small{ font-size:10px; font-weight:700; color:var(--ink-3); }
+  .soon__foot{ padding:14px 16px; border-top:3px solid var(--ink); background:var(--surface-2); }
+
+  /* ---------- explore hub ---------- */
+  .hub{ display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-5); }
+  .hubcard{ display:flex; flex-direction:column; min-height:184px; text-decoration:none; color:inherit;
+    background:var(--surface-card); border:var(--bw-thick) solid var(--ink); border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-md); overflow:hidden; transition:transform var(--dur-fast), box-shadow var(--dur-fast); }
+  .hubcard:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .hubcard__bar{ height:12px; }
+  .hubcard__body{ padding:20px 20px 22px; display:flex; flex-direction:column; flex:1; }
+  .hubcard__name{ font-family:var(--font-display); font-weight:800; font-size:var(--text-2xl); letter-spacing:-.02em; color:var(--ink); margin:0; }
+  .hubcard__count{ font-family:var(--font-mono); font-size:12px; letter-spacing:.04em; color:var(--ink-3); margin-top:6px; }
+  .hubcard__go{ margin-top:auto; display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-weight:700; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); }
+  .hubcard__go svg{ width:18px; height:18px; }
+
+  @media (max-width:1000px){
+    .hero .wrap{ padding-inline:var(--gutter); }
+    .hero-grid{ grid-template-columns:1fr; justify-content:stretch; gap:var(--space-10); }
+    .hub{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:560px){ .hub{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#1F9E58">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1F9E58"/>
+    <g fill="none" stroke="#FFFDF5" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="420" cy="500" r="150"/>
+      <circle cx="820" cy="500" r="150"/>
+      <path d="M420 500 L560 280 L760 280 L820 500"/>
+      <path d="M560 280 L500 230"/>
+    </g>
+    <circle cx="620" cy="210" r="26" fill="#F2542D"/>
+  </svg>
+</template>
+
+<div id="nav"></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 class="manifesto">
+          <span class="ln">Ride <span class="hl hl--moss" style="margin: 5px 5px 5px 0px">bikes</span>,</span>
+          <span class="ln">make <span class="hl hl--fox" style="margin: 5px">friends</span>,</span>
+          <span class="ln">any <span class="hl hl--sky" style="margin: 5px 5px 5px 0px">bike</span>,</span>
+          <span class="ln">any <span class="hl hl--amber" style="margin: 5px">pace</span>.</span>
+        </h1>
+      </div>
+
+      <!-- soonest rides sidebar -->
+      <aside class="soon" aria-label="Next rides">
+        <div class="soon__card">
+          <div class="soon__head">
+            <h2>Coming up</h2>
+            <a class="soon__viewall" href="rides.html">View all →</a>
+          </div>
+          <div class="soon__list" id="soonList"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPLORE HUB ============ -->
+<section class="section">
+  <div class="wrap-lg">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow eyebrow--moss">Explore</span>
+        <h2 class="section-title" style="margin-top:12px">Find your <span style="color:var(--foxglove-500)">love</span> for the <span style="color:var(--moss-600)">bike</span>...</h2>
+      </div>
+    </div>
+    <div class="hub" id="hub"></div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="velo/scripts/data.js?v=75"></script>
+<script src="velo/scripts/data2.js?v=75"></script>
+<script src="velo/scripts/ui.js?v=75"></script>
+<script src="velo/scripts/glossary.js?v=75"></script>
+<script>
+  document.getElementById('nav').innerHTML = Velo.nav('home');
+  document.getElementById('footer').innerHTML = Velo.footer();
+
+  // soonest rides
+  const soon = [...VELO_RIDES].sort(Velo.byDate).slice(0,5);
+  document.getElementById('soonList').innerHTML = soon.map(r=>{
+    const d = Velo.part(r.rideDate);
+    const tp = Velo.fmtTimeParts(r.startTime);
+    return `<a class="soonrow" href="ride.html?id=${r.id}">
+      <span class="sdate">
+        <span class="sdate__dow">${Velo.DOW[d.getDay()]}</span>
+        <b>${d.getDate()}</b>
+        <span class="sdate__mon">${Velo.MONTHS[d.getMonth()]}</span>
+      </span>
+      <span class="stime"><b>${tp.time}</b>${tp.ap?`<span class="stime__ap">${tp.ap}</span>`:''}</span>
+      <span class="sbody">
+        <span class="sname">${r.rideName}</span>
+        <span class="stags">${Velo.tagChips(r)}<span class="stags__more chip chip--tag" style="display:none"></span></span>
+      </span>
+      <span class="sstats">
+        <span class="srow"><span class="srow__k">Distance</span><span class="srow__v">${Velo.units.distance(r.distance,{unit:false})} <small>${Velo.units.distanceUnit()}</small></span></span>
+        <span class="srow"><span class="srow__k">Climb</span><span class="srow__v">${Velo.units.elevation(r.elevationGain,{unit:false})} <small>${Velo.units.elevationUnit()}</small></span></span>
+      </span>
+    </a>`;
+  }).join('');
+
+  // fit tags to a single line, collapsing the overflow into a "+N" chip
+  function fitTags(el){
+    const more = el.querySelector('.stags__more');
+    const chips = [...el.querySelectorAll('.chip')].filter(c=>c!==more);
+    if(!chips.length){ if(more) more.style.display='none'; return; }
+    const gap = parseFloat(getComputedStyle(el).gap) || 5;
+    const avail = el.clientWidth;
+    chips.forEach(c=>c.style.display='');
+    if(more) more.style.display='none';
+    let used = 0, fit = 0;
+    for(let i=0;i<chips.length;i++){
+      const add = (i?gap:0) + chips[i].offsetWidth;
+      if(used + add <= avail){ used += add; fit++; } else break;
+    }
+    if(fit < chips.length && more){
+      more.style.display='';
+      more.textContent = `+${chips.length - fit}`;
+      const moreW = more.offsetWidth;
+      used = 0; fit = 0;
+      for(let i=0;i<chips.length;i++){
+        const add = (i?gap:0) + chips[i].offsetWidth;
+        if(used + add + gap + moreW <= avail){ used += add; fit++; } else break;
+      }
+      chips.forEach((c,i)=>c.style.display = i<fit ? '' : 'none');
+      more.textContent = `+${chips.length - fit}`;
+    }
+  }
+  function fitAllTags(){ document.querySelectorAll('#soonList .stags').forEach(fitTags); }
+  requestAnimationFrame(fitAllTags);
+  let _ft; window.addEventListener('resize', ()=>{ clearTimeout(_ft); _ft = setTimeout(fitAllTags, 120); });
+  const hub = [
+    { name:"Rides",  href:"rides.html",  count:`${VELO_RIDES.length} upcoming`,    bar:"var(--coral-500)" },
+    { name:"Routes", href:"routes.html", count:`${VELO_ROUTES.length} saved routes`, bar:"var(--sky-500)" },
+    { name:"Crews",  href:"crews.html",  count:`${VELO_CREWS.length} crews near you`, bar:"var(--moss-500)" },
+    { name:"Posts",  href:"news.html",   count:`${VELO_NEWS.length} new posts`,     bar:"var(--amber-500)" },
+  ];
+  document.getElementById('hub').innerHTML = hub.map(h=>`
+    <a class="hubcard" href="${h.href}">
+      <span class="hubcard__bar" style="background:${h.bar}"></span>
+      <span class="hubcard__body">
+        <span class="hubcard__name">${h.name}</span>
+        <span class="hubcard__count">${h.count}</span>
+        <span class="hubcard__go">Open ${Velo.icon('arrow')}</span>
+      </span>
+    </a>`).join('');
+</script>
+</body>
+</html>

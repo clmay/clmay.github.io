@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Start a crew — velo.party</title>
+<link rel="stylesheet" href="velo/styles/velo.css?v=75" />
+<style>
+  .nc-body{ padding-block:var(--space-12) var(--space-16); }
+  .nc-grid{ display:grid; grid-template-columns: 1fr 320px; gap:var(--space-12); align-items:start; }
+  .formcard{ background:var(--surface-card); border:var(--bw-chunky) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); overflow:hidden; }
+  .formcard__head{ background:var(--ink); color:var(--lichen-50); padding:18px 26px; }
+  .formcard__head h2{ font-family:var(--font-mono); font-weight:700; font-size:13px; letter-spacing:.12em; text-transform:uppercase; margin:0; color:var(--lichen-50); }
+  .formcard__body{ padding:28px 26px; display:grid; gap:18px; }
+  .field label{ display:block; font-family:var(--font-mono); font-weight:700; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-2); margin-bottom:8px; }
+  .field .req{ color:var(--coral-500); }
+  .field input, .field textarea{ width:100%; background:var(--surface-2); border:var(--bw) solid var(--ink); border-radius:var(--radius-md); padding:12px 14px; font-family:var(--font-sans); font-size:16px; color:var(--ink); box-shadow:inset 2px 2px 0 rgba(20,32,25,.06); }
+  .field textarea{ min-height:96px; resize:vertical; }
+  .field input:focus, .field textarea:focus{ outline:none; border-color:var(--moss-600); box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--focus-ring); }
+  .field .hint{ display:block; font-family:var(--font-mono); font-size:11px; color:var(--ink-4); margin-top:7px; }
+  .fcol2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .swatches{ display:flex; gap:10px; flex-wrap:wrap; }
+  .swatch{ width:38px; height:38px; border:var(--bw-thick) solid var(--ink); border-radius:10px; cursor:pointer; box-shadow:var(--shadow-xs); }
+  .swatch[aria-pressed="true"]{ outline:3px solid var(--ink); outline-offset:2px; transform:scale(1.06); }
+  .formcard__foot{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 26px; border-top:var(--bw-thick) solid var(--ink); background:var(--surface-2); flex-wrap:wrap; }
+  .formcard__foot p{ margin:0; font-family:var(--font-mono); font-size:12px; color:var(--ink-3); }
+
+  .aside-card{ background:var(--surface-card); border:var(--bw-thick) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); padding:24px; }
+  .aside-card h3{ font-family:var(--font-display); font-weight:800; font-size:var(--text-lg); margin:0 0 14px; }
+  .guide{ list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  .guide li{ position:relative; padding-left:20px; font-size:14px; color:var(--ink-2); line-height:1.5; }
+  .guide li::before{ content:""; position:absolute; left:0; top:7px; width:8px; height:8px; border-radius:50%; background:var(--moss-500); border:1.5px solid var(--ink); }
+  @media (max-width:920px){ .nc-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#1F9E58">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#1F9E58"/><g fill="#FFFDF5"><circle cx="470" cy="380" r="90"/><circle cx="730" cy="380" r="90"/><circle cx="600" cy="500" r="90"/></g><path d="M600 250v120M540 310h120" stroke="#0C3320" stroke-width="26" stroke-linecap="round"/></svg>
+</template>
+
+<div id="nav"></div>
+
+<section class="pagehead">
+  <div class="wrap-lg">
+    <span class="eyebrow eyebrow--moss">Crews</span>
+    <h1 class="pagehead__title">Start a <em>crew</em></h1>
+    <p class="pagehead__sub">Gather your regulars and put your rides on the map.</p>
+  </div>
+</section>
+
+<section class="nc-body">
+  <div class="wrap-lg nc-grid">
+    <form class="formcard" onsubmit="return false">
+      <div class="formcard__head"><h2>New crew</h2></div>
+      <div class="formcard__body">
+        <div class="field">
+          <label>Crew name <span class="req">*</span></label>
+          <input type="text" placeholder="e.g. The Understory Crew" />
+          <span class="hint">This is how riders will find you.</span>
+        </div>
+        <div class="field">
+          <label>About the crew</label>
+          <textarea placeholder="Who's it for, what kind of rides, the vibe."></textarea>
+        </div>
+      </div>
+      <div class="formcard__foot">
+        <p>You'll be the first organiser. Add members once it's live.</p>
+        <a class="btn btn--accent btn--lg" href="crews.html">Create crew →</a>
+      </div>
+    </form>
+
+    <aside>
+      <div class="aside-card">
+        <h3>What makes a good crew</h3>
+        <ul class="guide">
+          <li>Friendly, welcoming hosts who make every newcomer feel at home.</li>
+          <li>A regular rhythm — even monthly keeps people coming back.</li>
+          <li>Every ride stays <span data-term="No-drop">no-drop</span> and open to all abilities.</li>
+          <li>Post your rides so the whole community can join in.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="velo/scripts/data.js?v=75"></script>
+<script src="velo/scripts/data2.js?v=75"></script>
+<script src="velo/scripts/ui.js?v=75"></script>
+<script src="velo/scripts/glossary.js?v=75"></script>
+<script>
+  document.getElementById('nav').innerHTML = Velo.nav('crews');
+  document.getElementById('footer').innerHTML = Velo.footer();
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Routes — velo.party</title>
+<link rel="stylesheet" href="velo/styles/velo.css?v=75" />
+<style>
+  .routes-body{ padding-block:var(--space-12) var(--space-16); }
+
+  .routecard{ display:flex; flex-direction:column; text-decoration:none; color:inherit; background:var(--surface-card); border:var(--bw-thick) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); overflow:hidden; transition:transform var(--dur-fast),box-shadow var(--dur-fast); }
+  .routecard:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .routecard__body{ padding:18px 18px 20px; display:flex; flex-direction:column; gap:11px; flex:1; }
+  .routecard__top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .routecard__saves{ font-family:var(--font-mono); font-size:11px; color:var(--ink-4); letter-spacing:.04em; }
+  .routecard__name{ font-family:var(--font-display); font-weight:800; font-size:var(--text-xl); letter-spacing:-.01em; margin:0; line-height:1.05; }
+  .routecard__area{ font-family:var(--font-mono); font-size:12px; color:var(--ink-3); margin:0; display:flex; align-items:center; gap:7px; }
+  .routecard__area svg{ width:14px; height:14px; color:var(--coral-500); flex:none; }
+  .routecard__stats{ display:flex; gap:20px; padding:9px 0; border-block:2px solid var(--paper-3); }
+  .routecard__stats span{ font-family:var(--font-mono); font-size:12px; color:var(--ink-3); display:flex; align-items:baseline; gap:5px; }
+  .routecard__stats b{ font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--ink); }
+  .routecard__chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .routecard__go{ margin-top:auto; display:flex; align-items:center; gap:7px; font-family:var(--font-mono); font-weight:700; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); padding-top:2px; }
+  .routecard__go svg{ width:16px; height:16px; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#2FA7D6">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#2FA7D6"/>
+    <path d="M200 600 C400 300 520 540 700 360 S980 260 1000 220" fill="none" stroke="#FFFDF5" stroke-width="34" stroke-linecap="round"/>
+    <circle cx="200" cy="600" r="34" fill="#0C3320" stroke="#FFFDF5" stroke-width="16"/>
+    <circle cx="1000" cy="220" r="34" fill="#F2542D" stroke="#FFFDF5" stroke-width="16"/>
+  </svg>
+</template>
+
+<div id="nav"></div>
+
+<section class="pagehead">
+  <div class="wrap-lg">
+    <span class="eyebrow eyebrow--moss">Routes</span>
+    <h1 class="pagehead__title">Routes worth <em>repeating</em></h1>
+    <p class="pagehead__sub">Maps worth riding again — saved from past rides and ready to reuse.</p>
+  </div>
+</section>
+
+<section class="routes-body">
+  <div class="wrap-lg">
+    <div id="bar"></div>
+    <div class="cardgrid cardgrid--3" id="grid"></div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="velo/scripts/data.js?v=75"></script>
+<script src="velo/scripts/data2.js?v=75"></script>
+<script src="velo/scripts/ui.js?v=75"></script>
+<script src="velo/scripts/filterbar.js?v=75"></script>
+<script src="velo/scripts/glossary.js?v=75"></script>
+<script>
+  document.getElementById('nav').innerHTML = Velo.nav('routes');
+  document.getElementById('footer').innerHTML = Velo.footer();
+
+  const SURF_ORDER = ['Road','Shared path','Gravel','Dirt','Trail'];
+  const presentSurf = SURF_ORDER.filter(s=>VELO_ROUTES.some(r=>r.surfaces.includes(s)));
+  const dists = VELO_ROUTES.map(r=>r.distance), climbs = VELO_ROUTES.map(r=>r.elevationGain);
+  const distMin = Math.floor(Math.min(...dists)/5)*5, distMax = Math.ceil(Math.max(...dists)/5)*5;
+  const climbMax = Math.ceil(Math.max(...climbs)/100)*100;
+  const rtSurfaces = r => r.surfaces.split(',').map(s=>s.trim()).filter(Boolean);
+  const crewName = r => { const c = VeloX.crewById(r.crew); return c ? c.name : ''; };
+  const SURF_COLOR = { tarmac:'var(--sky-500)', path:'var(--fern-200)', gravel:'var(--amber-500)', dirt:'var(--coral-500)', single:'var(--moss-600)' };
+
+  const bar = Velo.resourceBar({
+    search:{ placeholder:'Search routes', text:r => `${r.name} ${r.area} ${crewName(r)}` },
+    filters:[
+      { key:'mine', label:'Quick views', type:'multi', inline:true, span:'full',
+        options:[{ value:'mine', label:'My routes' }],
+        get:r => (VELO_USER.savedRoutes||[]).includes(r.id) ? ['mine'] : [] },
+      { group:'The route', key:'provider', label:'Source', type:'multi',
+        options:['Strava','Komoot','RideWithGPS'].map(p=>({ value:p, label:VeloX.providerMeta(p).label, dot:VeloX.providerMeta(p).color })),
+        get:r => r.provider },
+      { group:'The route', key:'surface', label:'Surface', type:'multi',
+        options:presentSurf.map(s=>({ value:s, label:s, dot:SURF_COLOR[Velo.surfaceClass(s)] })),
+        get:r => rtSurfaces(r) },
+      { group:'The route', key:'distance', label:'Distance', type:'range', min:distMin, max:distMax, step:5, format:v=>v+' km', get:r => r.distance },
+      { group:'The route', key:'climb', label:'Climb', type:'range', min:0, max:climbMax, step:50, format:v=>v+' m', get:r => r.elevationGain },
+      { group:'The route', key:'rowdy', label:'Rowdiness', note:'Terrain', type:'range', klass:'rng--rowdy', min:1, max:5, step:1, format:v=>`${v} <span class="word">${Velo.ROWDY_WORDS[v]||''}</span>`, get:r => r.rowdiness },
+    ],
+    sort:{ default:'saved', options:[{value:'saved',label:'Most saved'},{value:'dist-desc',label:'Longest'},{value:'dist-asc',label:'Shortest'},{value:'climb',label:'Most climbing'},{value:'az',label:'A\u2013Z'}] },
+    add:{ label:'Add a route', href:'new-route.html' },
+    countNoun:['route','routes'],
+    onChange:render,
+  });
+  document.getElementById('bar').appendChild(bar.el);
+
+  const routeCard = Velo.cards.route;
+
+  function render(){
+    let list = VELO_ROUTES.filter(bar.passes);
+    const sort = bar.sortValue();
+    if(sort==='saved') list = list.slice().sort((a,b)=>b.saves-a.saves);
+    else if(sort==='dist-desc') list = list.slice().sort((a,b)=>b.distance-a.distance);
+    else if(sort==='dist-asc') list = list.slice().sort((a,b)=>a.distance-b.distance);
+    else if(sort==='climb') list = list.slice().sort((a,b)=>b.elevationGain-a.elevationGain);
+    else list = list.slice().sort((a,b)=>a.name.localeCompare(b.name));
+    document.getElementById('grid').innerHTML = list.length
+      ? list.map(routeCard).join('')
+      : `<p class="filter-empty">No routes match your filters.</p>`;
+    bar.setCount(list.length, VELO_ROUTES.length);
+  }
+  render();
+</script>
+</body>
+</html>

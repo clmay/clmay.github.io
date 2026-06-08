@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>New post — velo.party</title>
+<link rel="stylesheet" href="velo/styles/velo.css?v=75" />
+<style>
+  .ep-body{ padding-block:var(--space-12) var(--space-16); }
+  .ep-grid{ display:grid; grid-template-columns: 1fr 320px; gap:var(--space-12); align-items:start; }
+  .formcard{ background:var(--surface-card); border:var(--bw-chunky) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); overflow:hidden; }
+  .formcard__head{ background:var(--ink); color:var(--lichen-50); padding:18px 26px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .formcard__head h2{ font-family:var(--font-mono); font-weight:700; font-size:13px; letter-spacing:.12em; text-transform:uppercase; margin:0; color:var(--lichen-50); }
+  .formcard__body{ padding:28px 26px; display:grid; gap:18px; }
+  .field label{ display:block; font-family:var(--font-mono); font-weight:700; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-2); margin-bottom:8px; }
+  .field .req{ color:var(--coral-500); }
+  .field input, .field textarea, .field select{ width:100%; background:var(--surface-2); border:var(--bw) solid var(--ink); border-radius:var(--radius-md); padding:12px 14px; font-family:var(--font-sans); font-size:16px; color:var(--ink); box-shadow:inset 2px 2px 0 rgba(20,32,25,.06); }
+  .field textarea{ min-height:160px; resize:vertical; line-height:1.55; }
+  .field select{ -webkit-appearance:none; appearance:none; cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23142019' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:38px; }
+  .field input:focus, .field textarea:focus, .field select:focus{ outline:none; border-color:var(--moss-600); box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--focus-ring); }
+  .field .hint{ display:block; font-family:var(--font-mono); font-size:11px; color:var(--ink-4); margin-top:7px; }
+  .fcol2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .ep-img{ display:block; width:100%; height:260px; }
+  .ep-imgrow{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:10px; }
+  .formcard__foot{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 26px; border-top:var(--bw-thick) solid var(--ink); background:var(--surface-2); flex-wrap:wrap; }
+  .formcard__foot .foot-actions{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .formcard__foot p{ margin:0; font-family:var(--font-mono); font-size:12px; color:var(--ink-3); }
+
+  .aside-card{ background:var(--surface-card); border:var(--bw-thick) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); padding:24px; }
+  .aside-card h3{ font-family:var(--font-display); font-weight:800; font-size:var(--text-lg); margin:0 0 14px; }
+  .guide{ list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  .guide li{ position:relative; padding-left:20px; font-size:14px; color:var(--ink-2); line-height:1.5; }
+  .guide li::before{ content:""; position:absolute; left:0; top:7px; width:8px; height:8px; border-radius:50%; background:var(--moss-500); border:1.5px solid var(--ink); }
+  @media (max-width:920px){ .ep-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#F6A823">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#F6A823"/><g fill="none" stroke="#142019" stroke-width="30" stroke-linecap="round"><path d="M360 320h480M360 440h480M360 560h300"/></g></svg>
+</template>
+
+<div id="nav"></div>
+
+<div class="crumbs" style="border-bottom:var(--bw) solid var(--ink); background:var(--paper-2);"><div class="wrap-lg" style="padding-block:12px;"><a href="news.html" style="font-family:var(--font-mono); font-size:12px; letter-spacing:.04em; color:var(--ink-3); text-decoration:none; display:inline-flex; align-items:center; gap:7px;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg> All news</a></div></div>
+
+<section class="pagehead">
+  <div class="wrap-lg">
+    <span class="eyebrow eyebrow--moss">News</span>
+    <h1 class="pagehead__title">New <em>post</em></h1>
+    <p class="pagehead__sub">Share a notice, a trip report or some chatter with the community.</p>
+  </div>
+</section>
+
+<section class="ep-body">
+  <div class="wrap-lg ep-grid">
+    <form class="formcard" onsubmit="return false">
+      <div class="formcard__head"><h2>New post</h2><span class="pill-badge" id="kindBadge"></span></div>
+      <div class="formcard__body">
+        <div class="field">
+          <label>Title <span class="req">*</span></label>
+          <input type="text" id="fTitle" maxlength="90" placeholder="A clear, scannable headline" />
+        </div>
+        <div class="fcol2">
+          <div class="field">
+            <label>Type</label>
+            <select id="fKind"></select>
+          </div>
+          <div class="field">
+            <label>Crew</label>
+            <select id="fCrew"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Body <span class="req">*</span></label>
+          <textarea id="fBody" placeholder="Write your update…"></textarea>
+        </div>
+        <div class="field">
+          <label>Featured image <span style="color:var(--ink-4); font-weight:500; text-transform:none; letter-spacing:0;">(optional)</span></label>
+          <image-slot id="npImg" class="ep-img" shape="rounded" radius="12" placeholder="Drag a photo here for the featured image"></image-slot>
+          <span class="hint">Reports love a photo; notices and chatter rarely need one.</span>
+        </div>
+      </div>
+      <div class="formcard__foot">
+        <p>Posts go live right away — you can edit later.</p>
+        <div class="foot-actions">
+          <a class="btn btn--sm" href="news.html">Cancel</a>
+          <button type="button" class="btn btn--mint" id="publish">Publish post</button>
+        </div>
+      </div>
+    </form>
+
+    <aside>
+      <div class="aside-card">
+        <h3>A good post</h3>
+        <ul class="guide">
+          <li>Lead with what happened or what you need — keep the title scannable.</li>
+          <li>Tag the right crew so the people who care see it first.</li>
+          <li>Keep it kind and on-topic; this is a shared space.</li>
+          <li>You can edit anytime — every change keeps a timestamped history.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="velo/scripts/data.js?v=75"></script>
+<script src="velo/scripts/data2.js?v=75"></script>
+<script src="velo/scripts/ui.js?v=75"></script>
+<script src="velo/scripts/glossary.js?v=75"></script>
+<script src="velo/scripts/image-slot.js?v=75"></script>
+<script>
+  document.getElementById('nav').innerHTML = Velo.nav('news');
+  document.getElementById('footer').innerHTML = Velo.footer();
+
+  const KIND_COLOR = { 'Notice':'var(--amber-500)', 'Report':'var(--sky-500)', 'Chatter':'var(--moss-500)' };
+  const kinds = ['Notice','Report','Chatter'];
+  document.getElementById('fKind').innerHTML = kinds.map(k=>`<option value="${k}">${k}</option>`).join('');
+  document.getElementById('fCrew').innerHTML = `<option value="">No crew</option>` + VELO_CREWS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+
+  const kindBadge = document.getElementById('kindBadge');
+  function paintKind(){
+    const k = document.getElementById('fKind').value;
+    kindBadge.textContent = k; kindBadge.style.background = KIND_COLOR[k] || 'var(--ink)';
+    kindBadge.style.color = (k==='Notice') ? 'var(--ink)' : '#fff';
+  }
+  paintKind();
+  document.getElementById('fKind').addEventListener('change', paintKind);
+
+  document.getElementById('publish').addEventListener('click', ()=>{ location.href = 'news.html'; });
+</script>
+</body>
+</html>

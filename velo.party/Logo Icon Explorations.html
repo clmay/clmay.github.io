@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Logo icon explorations — velo.party</title>
+<link rel="stylesheet" href="velo/styles/velo.css?v=75" />
+<style>
+  .lg-body{ padding-block:var(--space-12) var(--space-16); }
+  .lg-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-6); }
+  @media (max-width:980px){ .lg-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px){ .lg-grid{ grid-template-columns:1fr; } }
+
+  .m-card{ border:var(--bw-thick) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); overflow:hidden; background:var(--surface-card); }
+  .m-card__num{ font-family:var(--font-mono); font-weight:700; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-4); padding:12px 16px 0; }
+  .m-stage{ display:flex; align-items:center; justify-content:center; gap:18px; padding:24px 16px 18px; }
+  .mark{ width:72px; height:72px; flex:none; display:grid; place-items:center; border:var(--bw-thick) solid var(--ink); border-radius:17px; background:var(--moss-500); color:#fff; box-shadow:var(--shadow-xs); }
+  .mark svg{ width:48px; height:48px; }
+  .mark--sm{ width:40px; height:40px; border-radius:11px; }
+  .mark--sm svg{ width:26px; height:26px; }
+  .m-lock{ display:flex; align-items:center; gap:10px; padding:0 16px 18px; border-bottom:var(--bw) solid var(--ink); }
+  .m-lock .lg__word{ font-family:var(--font-display); font-weight:800; font-size:22px; letter-spacing:-.02em; color:var(--ink); }
+  .m-lock .lg__word b{ color:var(--coral-500); }
+  .m-dark{ display:flex; align-items:center; justify-content:center; gap:10px; padding:16px; background:var(--moss-900); }
+  .m-dark .lg__word{ font-family:var(--font-display); font-weight:800; font-size:18px; letter-spacing:-.02em; color:var(--lichen-50); }
+  .m-dark .lg__word b{ color:var(--coral-500); }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#1F9E58">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#1F9E58"/><g fill="none" stroke="#FFFDF5" stroke-width="40"><circle cx="470" cy="470" r="120"/><circle cx="760" cy="470" r="120"/></g></svg>
+</template>
+
+<div id="nav"></div>
+
+<section class="pagehead">
+  <div class="wrap-lg">
+    <span class="eyebrow eyebrow--coral">Brand</span>
+    <h1 class="pagehead__title">Icon <em>directions</em></h1>
+    <p class="pagehead__sub">From literal to playful to wildflower — the mark only, wordmark held constant.</p>
+  </div>
+</section>
+
+<section class="lg-body">
+  <div class="wrap-lg">
+    <div class="lg-grid" id="grid"></div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="velo/scripts/data.js?v=75"></script>
+<script src="velo/scripts/data2.js?v=75"></script>
+<script src="velo/scripts/ui.js?v=75"></script>
+<script src="velo/scripts/glossary.js?v=75"></script>
+<script>
+  document.getElementById('nav').innerHTML = Velo.nav('');
+  document.getElementById('footer').innerHTML = Velo.footer();
+
+  const SW = 'stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const svg = (inner) => `<svg viewBox="0 0 32 32" ${SW}>${inner}</svg>`;
+  const dot = (x,y,r=0.7) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
+  const bikeFrame = `<path d="M8 22 13 11h6l5 11"/><path d="M13 11v-2"/><path d="M19 11l1.6 4.3"/>`;
+
+  // n-petal flower centred at (cx,cy); hole filled with the square's green so it reads as a cut-out
+  function flower(cx,cy,n,len,pw,hole){
+    let p='';
+    for(let i=0;i<n;i++){
+      const a=(i*360/n).toFixed(1);
+      p += `<path transform="rotate(${a})" d="M0 -1 C ${pw} ${(-len*0.4).toFixed(1)} ${pw} ${(-len*0.8).toFixed(1)} 0 ${-len} C ${-pw} ${(-len*0.8).toFixed(1)} ${-pw} ${(-len*0.4).toFixed(1)} 0 -1 Z"/>`;
+    }
+    return `<g transform="translate(${cx} ${cy})" fill="currentColor" stroke="none">${p}<circle r="${hole}" fill="#1F9E58"/></g>`;
+  }
+
+  const MARKS = [
+    ['Current bike', svg(`<circle cx="8" cy="22" r="5"/><circle cx="24" cy="22" r="5"/>${bikeFrame}`)],
+    ['Smiley wheels', svg(`<circle cx="8" cy="22" r="5"/><circle cx="24" cy="22" r="5"/>${bikeFrame}${dot(6.6,20.9)}${dot(9.4,20.9)}<path d="M6.5 22.6 q1.45 1.3 2.9 0"/>${dot(22.6,20.9)}${dot(25.4,20.9)}<path d="M22.5 22.6 q1.45 1.3 2.9 0"/>`)],
+    ['Waving rider', svg(`<circle cx="8" cy="24" r="4"/><circle cx="24" cy="24" r="4"/><path d="M8 24 13 16h5"/><path d="M13 16 15.6 9.4"/><circle cx="16.6" cy="7" r="2"/><path d="M15.5 11 20.2 8.4"/><path d="M15.6 13.6 24 24"/>`)],
+    ['Trillium wheels', svg(`${bikeFrame}${flower(8,22,3,4.8,1.7,1.3)}${flower(24,22,3,4.8,1.7,1.3)}`)],
+    ['Camas wheels', svg(`${bikeFrame}${flower(8,22,6,4.6,0.9,1.1)}${flower(24,22,6,4.6,0.9,1.1)}`)],
+    ['Bloom + bike', svg(`<circle cx="8" cy="22" r="5"/>${bikeFrame}${flower(24,22,3,4.8,1.7,1.3)}`)],
+    ['Rolling bloom', svg(`<circle cx="10" cy="25" r="3"/><circle cx="22" cy="25" r="3"/><path d="M16 16 10 25"/><path d="M16 16 22 25"/>${flower(16,11,5,5,1.6,1.3)}`)],
+    ['Happy bloom', svg(`${flower(16,15,6,8,1.8,4.8)}${dot(13.9,13.9,1)}${dot(18.1,13.9,1)}<path d="M13.5 15.8 q2.5 2.1 5 0" stroke-width="1.9"/>`)],
+    ['Heart frame', svg(`<circle cx="8" cy="23" r="4.5"/><circle cx="24" cy="23" r="4.5"/><path d="M16 12 C 15 10 12 10.3 12 12.7 C 12 14.8 16 17 16 17 C 16 17 20 14.8 20 12.7 C 20 10.3 17 10 16 12 Z"/><path d="M13 15.5 8 23"/><path d="M19 15.5 24 23"/>`)],
+  ];
+
+  document.getElementById('grid').innerHTML = MARKS.map(([label,mk],i)=>`
+    <div class="m-card">
+      <div class="m-card__num">${String(i+1).padStart(2,'0')} · ${label}</div>
+      <div class="m-stage"><span class="mark">${mk}</span></div>
+      <div class="m-lock"><span class="mark mark--sm">${mk}</span><span class="lg__word">velo<b>.party</b></span></div>
+      <div class="m-dark"><span class="mark mark--sm">${mk}</span><span class="lg__word">velo<b>.party</b></span></div>
+    </div>`).join('');
+</script>
+</body>
+</html>

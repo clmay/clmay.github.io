@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../styles/velo.css" />
+<style>
+  body{ background:var(--paper); padding:30px 34px 36px; }
+  .vh{ display:flex; align-items:baseline; gap:14px; margin-bottom:6px; }
+  .vh h1{ font-family:var(--font-display); font-weight:800; font-size:34px; letter-spacing:-.02em; margin:0; }
+  .vh h1 em{ font-style:normal; color:var(--coral-500); }
+  .vnote{ font-family:var(--font-mono); font-size:12px; color:var(--ink-3); margin:0 0 22px; letter-spacing:.02em; }
+  .daygroup{ display:grid; grid-template-columns:120px 1fr; gap:26px; margin-bottom:22px; }
+  .dr__mon{ font-family:var(--font-mono); font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--coral-600); }
+  .dr__big{ font-family:var(--font-display); font-weight:800; font-size:44px; line-height:.9; color:var(--ink); margin-top:2px; }
+  .dr__dow{ font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin-top:4px; }
+  .dr__rule{ width:30px; height:4px; background:var(--moss-500); border:2px solid var(--ink); margin-top:12px; }
+  .rc{ display:grid; grid-template-columns:1fr 200px; background:var(--surface-card); border:var(--bw-thick) solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); overflow:hidden; }
+  .rc__b{ padding:18px 20px; }
+  .rc__top{ display:flex; gap:8px; margin-bottom:10px; }
+  .rc__n{ font-family:var(--font-display); font-weight:800; font-size:24px; letter-spacing:-.02em; margin:0; line-height:1.02; }
+  .rc__h{ font-family:var(--font-mono); font-size:11px; color:var(--ink-3); margin:6px 0 0; }
+  .rc__d{ color:var(--ink-2); font-size:14px; line-height:1.45; margin:10px 0 12px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .rc__chips{ display:flex; gap:7px; flex-wrap:wrap; }
+  .rc__rail{ border-left:var(--bw-thick) solid var(--ink); background:var(--surface-2); padding:16px 18px; display:flex; flex-direction:column; gap:11px; }
+  .rr{ display:flex; align-items:center; justify-content:space-between; }
+  .rr .k{ font-family:var(--font-mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); white-space:nowrap; }
+  .rr .v{ font-family:var(--font-display); font-weight:800; font-size:16px; }
+  .rr .v small{ font-family:var(--font-mono); font-weight:400; font-size:10px; color:var(--ink-3); }
+  .mm{ display:flex; gap:3px; }
+  .mp{ width:11px; height:10px; border:1.5px solid var(--ink); border-radius:2px; background:var(--surface-2); }
+  .mp.spice{ background:var(--coral-500); } .mp.rowdy{ background:var(--amber-500); }
+</style>
+</head>
+<body>
+<div class="vh"><h1>Upcoming <em>rides</em></h1></div>
+<p class="vnote">// Agenda — chronological, grouped by date · the everyday view</p>
+<div id="root"></div>
+<script src="../scripts/data.js"></script>
+<script src="../scripts/ui.js"></script>
+<script>
+  function mini(v,k){ let s=''; for(let i=1;i<=5;i++) s+=`<span class="mp ${i<=v?k:''}"></span>`; return `<div class="mm">${s}</div>`; }
+  function card(r){ const v=Velo.vibeOf(r); return `<div class="rc">
+    <div class="rc__b">
+      <div class="rc__top"><span class="chip ${v.cls}">${Velo.icon(v.icon)} ${v.label}</span><span class="chip chip--solid">${Velo.fmtTime(r.startTime)}</span></div>
+      <h3 class="rc__n">${r.rideName}</h3>
+      <p class="rc__h">Hosted by ${r.hostedBy} · ${r.startLocation}</p>
+      <p class="rc__d">${r.rideDescription}</p>
+      <div class="rc__chips">${Velo.surfaceChips(r.routeSurfaces)}</div>
+    </div>
+    <div class="rc__rail">
+      <div class="rr"><span class="k">Distance</span><span class="v">${r.distance}<small>km</small></span></div>
+      <div class="rr"><span class="k">Climb</span><span class="v">${r.elevationGain}<small>m</small></span></div>
+      <div class="rr"><span class="k">🌶 Spicy</span>${mini(r.spiciness,'spice')}</div>
+      <div class="rr"><span class="k">🎉 Rowdy</span>${mini(r.rowdiness,'rowdy')}</div>
+    </div></div>`; }
+  const rides=[...VELO_RIDES].sort(Velo.byDate).slice(0,3);
+  const groups={}; for(const r of rides)(groups[r.rideDate]||=[]).push(r);
+  document.getElementById('root').innerHTML = Object.keys(groups).sort().map(date=>{
+    const d=Velo.part(date);
+    return `<div class="daygroup"><div><div class="dr__mon">${Velo.MON_LONG[d.getMonth()]}</div><div class="dr__big">${d.getDate()}</div><div class="dr__dow">${Velo.DOW_LONG[d.getDay()]}</div><div class="dr__rule"></div></div><div style="display:grid;gap:16px">${groups[date].map(card).join('')}</div></div>`;
+  }).join('');
+</script>
+</body>
+</html>

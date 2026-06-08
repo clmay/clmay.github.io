@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Post — velo.party</title>
+<link rel="stylesheet" href="velo/styles/velo.css?v=75" />
+<style>
+  .crumbs{ border-bottom:var(--bw) solid var(--ink); background:var(--paper-2); }
+  .crumbs .wrap-md{ padding-block:12px; }
+  .crumbs a{ font-family:var(--font-mono); font-size:12px; letter-spacing:.04em; color:var(--ink-3); text-decoration:none; display:inline-flex; align-items:center; gap:7px; }
+  .crumbs a:hover{ color:var(--coral-500); }
+  .crumbs a svg{ width:14px; height:14px; }
+
+  .post-body{ padding-block:var(--space-12) var(--space-16); }
+  .post-head__top{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+  .post-head__crew{ font-family:var(--font-mono); font-size:12px; color:var(--ink-3); }
+  .post-head__time{ font-family:var(--font-mono); font-size:11px; color:var(--ink-4); letter-spacing:.04em; margin-left:auto; }
+  .post-title{ font-family:var(--font-display); font-weight:800; font-size:clamp(32px,5vw,54px); letter-spacing:-.025em; line-height:1.02; color:var(--ink); margin:0; max-width:20ch; }
+  .post-author{ display:flex; align-items:center; gap:11px; margin-top:20px; padding-bottom:22px; border-bottom:2px solid var(--paper-3); }
+  .post-author b{ font-family:var(--font-sans); font-weight:700; font-size:15px; color:var(--ink); }
+  .post-author span{ font-family:var(--font-mono); font-size:12px; color:var(--ink-3); }
+  .post-img{ display:block; width:100%; height:auto; max-height:440px; object-fit:cover; margin:24px 0; border:var(--bw-thick) solid var(--ink); border-radius:14px; box-shadow:var(--shadow-md); }
+  .post-edit{ margin-left:auto; }
+  .vlink{ color:var(--moss-600); text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1.5px; font-weight:600; }
+  .vlink:hover{ color:var(--moss-700); }
+  .post-prose{ font-size:var(--text-lg); line-height:1.62; color:var(--ink-2); margin-top:24px; }
+  .post-prose p{ margin:0 0 1.1em; }
+
+  .replies{ margin-top:var(--space-12); }
+  .replies__head{ font-family:var(--font-display); font-weight:800; font-size:var(--text-2xl); letter-spacing:-.02em; margin:0 0 20px; display:flex; align-items:center; gap:12px; }
+  .replies__head .tick{ width:13px; height:26px; background:var(--moss-500); border:2px solid var(--ink); border-radius:3px; }
+  .reply{ display:flex; gap:13px; padding:16px 0; border-top:2px solid var(--paper-3); scroll-margin-top:100px; border-radius:8px; transition:background .4s ease; }
+  .reply--flash{ background:var(--lichen-100); box-shadow:inset 4px 0 0 var(--moss-500); }
+  .reply__av{ flex:none; }
+  .reply__bd{ flex:1; min-width:0; }
+  .reply__top{ display:flex; align-items:baseline; gap:10px; }
+  .reply__nm{ font-family:var(--font-sans); font-weight:700; font-size:14px; color:var(--ink); }
+  .reply__ago{ font-family:var(--font-mono); font-size:11px; color:var(--ink-4); }
+  .reply__tx{ font-size:14px; line-height:1.5; color:var(--ink-2); margin:5px 0 0; }
+  .reply-more{ font-family:var(--font-mono); font-size:12px; color:var(--ink-3); padding:16px 0 0; border-top:2px solid var(--paper-3); }
+  .reply__actions{ margin-left:auto; display:flex; gap:4px; opacity:0; transition:opacity var(--dur-fast); }
+  .reply:hover .reply__actions{ opacity:1; }
+  .reply__act{ font-family:var(--font-mono); font-weight:700; font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-4); background:none; border:0; cursor:pointer; padding:3px 6px; border-radius:6px; }
+  .reply__act:hover{ background:var(--lichen-100); color:var(--ink); }
+  .reply__act[data-act="delete"]:hover{ color:var(--coral-600); }
+  .reply__edited{ font-family:var(--font-mono); font-size:11px; color:var(--ink-4); }
+  .reply__hist{ background:none; border:0; cursor:pointer; color:var(--moss-600); font:inherit; text-decoration:underline; text-underline-offset:2px; padding:0 0 0 4px; }
+  .reply__hist:hover{ color:var(--moss-700); }
+  .reply__edit{ margin:6px 0 0; display:flex; flex-direction:column; gap:8px; }
+  .reply__edit textarea{ font-family:var(--font-sans); font-size:14px; color:var(--ink); background:var(--surface-2); border:var(--bw) solid var(--ink); border-radius:var(--radius-md); padding:9px 11px; resize:vertical; min-height:48px; }
+  .reply__edit textarea:focus{ outline:none; border-color:var(--moss-600); box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--focus-ring); }
+  .reply__editbtns{ display:flex; gap:8px; }
+  .reply__hpanel{ margin:8px 0 0; padding:11px 13px; background:var(--paper-2); border:var(--bw) solid var(--paper-3); border-radius:var(--radius-md); }
+  .reply__hpanel h4{ font-family:var(--font-mono); font-weight:700; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-4); margin:0 0 8px; }
+  .reply__hver{ padding:6px 0; border-top:1.5px solid var(--paper-3); }
+  .reply__hver:first-of-type{ border-top:0; }
+  .reply__hwhen{ font-family:var(--font-mono); font-size:10px; color:var(--ink-4); letter-spacing:.03em; }
+  .reply__htext{ font-size:13px; color:var(--ink-2); line-height:1.45; margin:2px 0 0; }
+
+  .composer{ margin-top:24px; display:flex; gap:12px; align-items:flex-start; }
+  .composer textarea{ flex:1; font-family:var(--font-sans); font-size:15px; color:var(--ink); background:var(--surface-2); border:var(--bw) solid var(--ink); border-radius:var(--radius-md); padding:12px 14px; resize:vertical; min-height:54px; }
+  .composer textarea:focus{ outline:none; border-color:var(--moss-600); box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--focus-ring); }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#F6A823">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#F6A823"/><g fill="none" stroke="#142019" stroke-width="30" stroke-linecap="round"><path d="M360 320h480M360 440h480M360 560h300"/></g></svg>
+</template>
+
+<div id="nav"></div>
+
+<div class="crumbs"><div class="wrap-md"><a href="news.html"><span id="backIco"></span> All news</a></div></div>
+
+<section class="post-body">
+  <div class="wrap-md">
+    <div class="post-head__top">
+      <span class="pill-badge" id="kind"></span>
+      <span class="post-head__crew" id="crew"></span>
+      <span class="post-head__time" id="time"></span>
+    </div>
+    <h1 class="post-title" id="title"></h1>
+    <div class="post-author"><span id="authorAv"></span><div><b id="authorNm"></b><br><span id="authorMeta"></span></div></div>
+    <div id="imgWrap"></div>
+    <div class="post-prose" id="prose"></div>
+
+    <div class="replies">
+      <h2 class="replies__head"><span class="tick"></span><span id="replyCount"></span></h2>
+      <div id="replyList"></div>
+      <div class="composer">
+        <span id="meAv"></span>
+        <textarea placeholder="Add a reply…"></textarea>
+        <button class="btn btn--accent btn--sm" type="button">Reply</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="velo/scripts/data.js?v=75"></script>
+<script src="velo/scripts/data2.js?v=75"></script>
+<script src="velo/scripts/ui.js?v=75"></script>
+<script src="velo/scripts/glossary.js?v=75"></script>
+<script src="velo/scripts/image-slot.js?v=75"></script>
+<script>
+  document.getElementById('nav').innerHTML = Velo.nav('news');
+  document.getElementById('footer').innerHTML = Velo.footer();
+  document.getElementById('backIco').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>`;
+
+  const KIND_COLOR = { 'Notice':'var(--amber-500)', 'Report':'var(--sky-500)', 'Chatter':'var(--moss-500)' };
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id') || 'n1';
+  const p = VELO_NEWS.find(x=>x.id===id) || VELO_NEWS[0];
+  const crew = VeloX.crewById(p.crew);
+  document.title = p.title + ' — velo.party';
+
+  const kc = KIND_COLOR[p.kind] || 'var(--ink)';
+  const kindEl = document.getElementById('kind');
+  kindEl.textContent = p.kind; kindEl.style.background = kc; if(p.kind==='Notice') kindEl.style.color='var(--ink)';
+  document.getElementById('crew').textContent = crew ? crew.name : '';
+  document.getElementById('time').textContent = `${p.ago} ago`;
+  document.getElementById('title').textContent = p.title;
+  document.getElementById('authorAv').innerHTML = VeloX.avatar(p.author, 40);
+  document.getElementById('authorNm').innerHTML = VeloX.userLink(p.author);
+  // author meta: clarify the crew (crews have no area) and link to it
+  document.getElementById('authorMeta').innerHTML = crew ? `in <a class="vlink" href="crew.html?id=${crew.id}">${crew.name}</a>` : '';
+
+  // featured image: shown only when the post actually has one (uploading lives on the edit page)
+  if(p.image){
+    document.getElementById('imgWrap').innerHTML = `<img class="post-img" src="${p.image}" alt="${p.title}">`;
+  }
+
+  // if this is your post, surface an edit link
+  const minePost = (VELO_USER.posts||[]).includes(p.id);
+  if(minePost){
+    const a = document.createElement('a');
+    a.className = 'post-edit btn btn--edit btn--sm';
+    a.href = `edit-post.html?id=${p.id}`;
+    a.textContent = 'Edit post';
+    document.querySelector('.post-author').appendChild(a);
+  }
+
+  const paras = [VeloX.L.lg, VeloX.L.md, VeloX.L.sm].filter(Boolean);
+  document.getElementById('prose').innerHTML = paras.map(t=>`<p>${t}</p>`).join('');
+
+  // ---- replies: editable & deletable, with timestamped edit history ----
+  const repliers = VeloX.attendeesOf(p.id, Math.min(p.replies, 6));
+  const AGOS = ['1h','3h','5h','8h','1d','2d'];
+  const SNIP = [VeloX.L.sm, VeloX.L.xs, VeloX.L.md, VeloX.L.xs, VeloX.L.sm, VeloX.L.xs];
+  let replies = repliers.map((nm,i)=>({ id:'r'+i, name:nm, text:SNIP[i%SNIP.length], ago:AGOS[i%AGOS.length], history: i===0 ? [{ text:VeloX.L.xs, at:'Jun 6, 9:14 AM' },{ text:VeloX.L.sm, at:'Jun 6, 9:21 AM' }] : [], deleted:false }));
+  const extraCount = Math.max(0, p.replies - repliers.length);
+  const listEl = document.getElementById('replyList');
+  const esc = s => String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const fmtNow = () => new Date().toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  const liveReplies = () => replies.filter(r=>!r.deleted);
+
+  function renderReplies(){
+    const live = liveReplies();
+    const total = live.length + extraCount;
+    document.getElementById('replyCount').textContent = `${total} ${total===1?'reply':'replies'}`;
+    listEl.innerHTML = live.map(r=>`
+      <div class="reply" data-id="${r.id}">
+        <span class="reply__av">${VeloX.avatar(r.name,36)}</span>
+        <div class="reply__bd">
+          <div class="reply__top">
+            <span class="reply__nm">${VeloX.userLink(r.name)}</span>
+            <span class="reply__ago">${r.ago} ago</span>
+            ${r.history.length?`<span class="reply__edited">· edited <button class="reply__hist" data-act="history">history</button></span>`:''}
+            <span class="reply__actions">
+              <button class="reply__act" data-act="edit">Edit</button>
+              <button class="reply__act" data-act="delete">Delete</button>
+            </span>
+          </div>
+          <p class="reply__tx">${r.text}</p>
+        </div>
+      </div>`).join('')
+      + (extraCount?`<div class="reply-more">+ ${extraCount} more replies</div>`:'');
+  }
+  renderReplies();
+
+  // deep-link: scroll to + flash a specific reply when arriving with #r<id>
+  (function(){
+    const h = decodeURIComponent((location.hash||'').replace('#',''));
+    if(!h) return;
+    const find = () => listEl.querySelector(`.reply[data-id="${h}"]`);
+    function jump(){
+      const e = find(); if(!e) return;
+      const y = e.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top:y, behavior:'auto' });
+    }
+    function run(){
+      jump();
+      // re-jump after late layout shifts (images finishing) settle
+      setTimeout(jump, 200);
+      setTimeout(jump, 600);
+      const e = find(); if(e){ e.classList.add('reply--flash'); setTimeout(()=>e.classList.remove('reply--flash'), 2600); }
+    }
+    if(document.readyState === 'complete') run();
+    else window.addEventListener('load', run);
+  })();
+
+  listEl.addEventListener('click', e=>{
+    const btn = e.target.closest('button[data-act]'); if(!btn) return;
+    const row = e.target.closest('.reply'); const r = row && replies.find(x=>x.id===row.dataset.id);
+    if(!r) return;
+    if(btn.dataset.act==='delete'){ r.deleted=true; renderReplies(); }
+    else if(btn.dataset.act==='edit'){ openEdit(row, r); }
+    else if(btn.dataset.act==='history'){ toggleHistory(row, r); }
+  });
+  function openEdit(row, r){
+    const bd = row.querySelector('.reply__bd');
+    if(bd.querySelector('.reply__edit')) return;
+    const tx = bd.querySelector('.reply__tx'); tx.style.display='none';
+    const ed = document.createElement('div'); ed.className='reply__edit';
+    ed.innerHTML = `<textarea>${esc(r.text)}</textarea><div class="reply__editbtns"><button class="btn btn--edit btn--sm" data-save>Save</button><button class="btn btn--sm" data-cancel>Cancel</button></div>`;
+    bd.appendChild(ed);
+    const ta = ed.querySelector('textarea'); ta.focus();
+    ed.querySelector('[data-cancel]').addEventListener('click', ()=>{ ed.remove(); tx.style.display=''; });
+    ed.querySelector('[data-save]').addEventListener('click', ()=>{
+      const nv = ta.value.trim();
+      if(nv && nv!==r.text){ r.history.push({ text:r.text, at:fmtNow() }); r.text=nv; }
+      renderReplies();
+    });
+  }
+  function toggleHistory(row, r){
+    const bd = row.querySelector('.reply__bd');
+    const existing = bd.querySelector('.reply__hpanel');
+    if(existing){ existing.remove(); return; }
+    const panel = document.createElement('div'); panel.className='reply__hpanel';
+    panel.innerHTML = `<h4>Edit history</h4>`
+      + [...r.history].reverse().map(v=>`<div class="reply__hver"><div class="reply__hwhen">edited ${v.at}</div><p class="reply__htext">${esc(v.text)}</p></div>`).join('');
+    bd.appendChild(panel);
+  }
+
+  // composer posts your own reply (also editable & deletable)
+  const composerEl = document.querySelector('.composer');
+  const composerTa = composerEl.querySelector('textarea');
+  composerEl.querySelector('button').addEventListener('click', ()=>{
+    const v = composerTa.value.trim(); if(!v) return;
+    replies.push({ id:'r'+Date.now(), name:VELO_USER.name, text:esc(v), ago:'just now', history:[], deleted:false });
+    composerTa.value=''; renderReplies();
+  });
+
+  document.getElementById('meAv').innerHTML = VeloX.avatar(VELO_USER.name, 36, {link:false});
+</script>
+</body>
+</html>
