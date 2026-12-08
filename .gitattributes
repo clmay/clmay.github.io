@@ -1,3 +1,0 @@
-*.md linguist-detectable=true
-Gemfile linguist-detectable=false
-Gemfile.lock linguist-generated=false
